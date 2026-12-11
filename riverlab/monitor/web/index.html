@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>川流 · 河道监测</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>川流河道影像监测与变化分析软件 V1.0</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
 <body>
 <aside class="sidebar">
-  <a class="brand" href="/" aria-label="川流首页"><span class="brand-mark">≋</span><span>川流<small>RIVER OBSERVATORY</small></span></a>
+  <a class="brand" href="/" aria-label="川流河道影像监测与变化分析软件 V1.0 首页"><span class="brand-mark" aria-hidden="true">≋</span><span>川流<small>V1.0</small></span></a>
   <p class="nav-label">工作空间</p>
   <nav aria-label="主要导航">
     <button class="nav active" data-page="overview"><span>▦</span>监控总览<i>01</i></button>
@@ -12,10 +12,9 @@
     <button class="nav" data-page="settings"><span>⚙</span>系统设置<i>04</i></button>
   </nav>
   <div class="side-note"><span class="status-dot"></span> 本地工作站<p>图像与推理结果保存在本机</p><div class="device" id="device">正在连接…</div></div>
-  <div class="sidebar-bottom">河流堵塞监测系统<span>LOCAL EDITION / 01</span></div>
 </aside>
 <main>
-  <header><div class="breadcrumb">河道监测 <span>/</span> <b id="breadcrumb">监控总览</b></div><div class="header-right"><span id="connection" class="connection">连接中</span><time id="clock"></time></div></header>
+  <header><div class="breadcrumb">川流河道影像监测与变化分析软件 V1.0 <span>/</span> <b id="breadcrumb">监控总览</b></div><div class="header-right"><span id="connection" class="connection">连接中</span><time id="clock"></time></div></header>
   <div class="workspace">
     <div class="page-title"><div><p class="eyebrow">RIVER INTELLIGENCE</p><h1 id="page-title">让河道变化，清晰可见。</h1><p id="page-subtitle">从河体分割到变化分析，追踪每一次观测。</p></div><span class="local-tag">本地数据 · 真实模型推理</span></div>
     <div id="toast" role="status" aria-live="polite" hidden></div>
@@ -50,7 +49,7 @@
     <section id="page-analysis" class="page" hidden><div class="notice">前后画面应来自同一摄像头、相同视角。当前展示最近选中的检测记录。</div><div class="compare-grid"><section class="panel"><div class="panel-heading"><h2>参考时刻 · 河体边界</h2><span id="reference-time" class="tiny">—</span></div><div class="compare-image"><img id="reference-image" alt="参考图分割叠加" hidden><span class="compare-empty">检测后显示</span></div></section><section class="panel"><div class="panel-heading"><h2>当前时刻 · 河体边界</h2><span id="current-time" class="tiny">—</span></div><div class="compare-image"><img id="current-image" alt="当前图分割叠加" hidden><span class="compare-empty">检测后显示</span></div></section></div><section class="panel chart-panel"><div class="panel-heading"><h2>20 个区域的河体占比变化</h2><span class="tiny">单位：百分点 · 当前减参考</span></div><div id="geometry-chart" class="bar-chart"><div class="empty">检测后生成变化分布</div></div><p class="help chart-help">沿图像水平方向等宽划分；几何变化不等于灾害等级。</p></section><section class="panel provenance"><h2>判定来源</h2><p id="provenance-text">尚未选择记录。</p><div id="downloads"></div></section></section>
     <section id="page-history" class="page" hidden><section class="panel"><div class="panel-heading"><h2>检测与告警记录</h2><div class="history-tools"><select id="history-filter" aria-label="记录筛选"><option value="all">全部结果</option><option value="positive">疑似堵塞</option><option value="unknown">无法判定</option></select><a class="secondary link-button" href="/api/export" download="river-monitor.csv">导出 CSV ↗</a></div></div><div class="table-scroll"><table><thead><tr><th>观测时间</th><th>场景</th><th>判定</th><th>分数</th><th>结果来源</th><th>告警状态</th><th>详情</th></tr></thead><tbody id="history-body"></tbody></table></div><div id="history-empty" class="empty">暂无记录。先运行一次检测。</div></section></section>
     <section id="page-settings" class="page" hidden><div class="settings-grid"><section class="panel"><div class="panel-heading"><h2>告警参数</h2><span class="tiny">ALERT POLICY</span></div><form id="settings-form" class="panel-body"><label for="setting-threshold">触发阈值（历史分类分数）</label><input id="setting-threshold" type="number" min="0.01" max="1" step="0.01" required><label for="setting-clear">解除阈值</label><input id="setting-clear" type="number" min="0" max="0.99" step="0.01" required><div class="form-row"><div><label for="setting-confirm">连续触发次数</label><input id="setting-confirm" type="number" min="1" max="100" required></div><div><label for="setting-recover">连续恢复次数</label><input id="setting-recover" type="number" min="1" max="100" required></div></div><label for="setting-gap">最大观测间隔（秒）</label><input id="setting-gap" type="number" min="1" max="86400" required><p class="help">连续确认适用于同一摄像头的图片序列。未知观测不解除已有告警。新版配套分类器使用训练时冻结的触发阈值。</p><button class="primary" type="submit">保存设置</button></form></section><section class="panel"><div class="panel-heading"><h2>模型与运行环境</h2><span class="tiny">MODEL STATUS</span></div><div class="panel-body" id="model-list"></div><div class="notice model-note">历史分类结果使用原始 CSV 特征计算，未代表当前分割模型的完整预测效果。新图像在未配置配套分类器时仅提供分割与变化分析。</div></section></div></section>
-    <footer><span>川流 · 让每次观测都有依据</span><span>LOCAL INFERENCE · DATA STAYS HERE</span></footer>
+    <footer><span>川流河道影像监测与变化分析软件 V1.0</span><span>LOCAL INFERENCE · DATA STAYS HERE</span></footer>
   </div>
 </main>
 </body></html>

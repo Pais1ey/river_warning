@@ -18,6 +18,7 @@ from urllib.parse import parse_qs, urlparse
 from PIL import Image
 
 from ..io import clean_json, resolve
+from . import SOFTWARE_TITLE
 from .engine import AlertState, Catalog, Engine, iso_time, validate_times
 
 
@@ -340,7 +341,7 @@ def serve(config):
     monitor = Monitor(config)
     server = ThreadingHTTPServer((config["host"], config["port"]), handler_for(monitor))
     server.daemon_threads = True
-    print("River Monitor: http://127.0.0.1:{}  ({} pairs)".format(server.server_port, len(monitor.catalog.pairs)), flush=True)
+    print(f"{SOFTWARE_TITLE}  http://127.0.0.1:{server.server_port}  ({len(monitor.catalog.pairs)} 对图像)", flush=True)
     try:
         server.serve_forever()
     finally:

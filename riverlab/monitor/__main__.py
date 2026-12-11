@@ -2,11 +2,12 @@ import argparse
 import json
 
 from ..io import resolve
+from . import SOFTWARE_TITLE
 from .service import serve
 
 
 def main():
-    parser = argparse.ArgumentParser(description="本地河流堵塞监控界面")
+    parser = argparse.ArgumentParser(description=SOFTWARE_TITLE)
     parser.add_argument("--config", default="configs/monitor.json")
     parser.add_argument("--port", type=int)
     args = parser.parse_args()

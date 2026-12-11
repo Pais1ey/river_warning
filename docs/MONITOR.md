@@ -1,4 +1,4 @@
-# 本地河道监控界面
+# 川流河道影像监测与变化分析软件 V1.0
 
 启动：在已安装项目依赖与 PyTorch 的环境中，仓库根目录执行：
 
@@ -29,6 +29,17 @@ python -m riverlab.monitor
 要启用新图像完整预测，在操作者维护的配置副本（如被 Git 忽略的 `configs/local.monitor.json`）中给 `profiles.day.classifier` / `profiles.night.classifier` 设置可信的 `riverlab train-cls` 产出 `model.joblib` 路径。该模型必须在相同分割权重、ROI 和参考配对策略下，以预测 mask 的 `pair-features` 训练。服务核对来源、特征类型、分割 SHA-256，复用训练时标准化器、质量门控和冻结阈值。不要配置来自不可信来源的 joblib 文件。
 
 ## 图像与模型配置
+
+首次部署或移动模型文件时，在仓库根目录把 `configs/monitor.json` 复制为 `configs/local.monitor.json`。在本机配置中填写实际文件路径，相对路径以仓库根目录为起点。
+
+| 配置字段 | 文件或目录 |
+| --- | --- |
+| `profiles.day.checkpoint` | 白天分割权重，当前使用 `best_epoch_080.pt` |
+| `profiles.night.checkpoint` | 夜间分割权重，当前使用 `best_epoch_042.pt` |
+| `legacy_checkpoint` | 历史 CNN 权重，默认 `Classifier_ACC0.93/cnn/checkpoint.pth` |
+| `legacy_features` | 历史分类特征目录，默认 `datasets/classification/legacy_features` |
+
+修改后以 `python -m riverlab.monitor --config configs/local.monitor.json` 重新启动。在“系统设置”的“模型与运行环境”中核对日夜文件名及“权重就绪”状态。该状态表示文件存在。回到总览，分别选择一对白天和夜间图像运行检测，在历史记录中打开这两条新记录，检查前后叠加图和当前 mask。需要验证历史 CNN 时，选择带配套历史特征且通过图像质量检查的样本，查看“判定来源”和分类分数。
 
 默认分割模型是本地已下载的日夜 DeepLabV3+，路径见 `configs/monitor.json`。推理沿用 checkpoint 中的滑窗参数，CPU 两线程，按需加载，最近 6 张图的 mask 缓存，跨场景独立模型。
 
